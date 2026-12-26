@@ -1,7 +1,8 @@
 import { privateKeyToAccount } from "viem/accounts";
 import { getAddress, isHex } from "viem";
 
-export const API_BASE = "https://token-safety.apps.grok.bot";
+// Optional override for local testing only; defaults to the live hosted API.
+export const API_BASE = (process.env.X402_API_BASE || "https://token-safety.apps.grok.bot").replace(/\/+$/, "");
 export const BASE_CHAIN_ID = 8453;
 export const BASE_USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 export const USDC_DECIMALS = 6;

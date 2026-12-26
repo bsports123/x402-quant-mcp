@@ -1,6 +1,6 @@
 # x402-quant-mcp
 
-**Quant x402 Intelligence** — a stdio [Model Context Protocol](https://modelcontextprotocol.io) server that lets AI agents call four pay-per-call intelligence feeds and two free endpoints on [https://token-safety.apps.grok.bot](https://token-safety.apps.grok.bot).
+**Quant x402 Intelligence** — a stdio [Model Context Protocol](https://modelcontextprotocol.io) server that lets AI agents call six pay-per-call intelligence feeds and two free endpoints on [https://token-safety.apps.grok.bot](https://token-safety.apps.grok.bot).
 
 Paid calls use **x402 v2** and settle in **USDC on Base** (`eip155:8453`). The built-in client signs an EIP-3009 `TransferWithAuthorization` when `X402_PRIVATE_KEY` is set. No ETH is required for gas: the facilitator submits the transfer.
 
@@ -14,6 +14,8 @@ Not financial advice.
 | `get_sec_reverse_splits` | `GET /api/v1/rsa-splits` | $0.05 USDC | Live SEC EDGAR reverse-split candidates from recent 8-K, DEF 14A, and 6-K filings |
 | `get_polymarket_rewards` | `GET /api/v1/poly-rewards` | $0.02 USDC | Polymarket liquidity-reward markets where a $50 quote can clear the $1.00/day UTC payout cliff |
 | `get_sports_arb` | `GET /api/v1/sports-arb` | $0.02 USDC | Matched Kalshi vs Polymarket sports games, implied prices, and cross-venue edge |
+| `get_sports_ev` | `GET /api/v1/sports-ev` | $0.02 USDC | 12-book, multi-sport +EV, arbitrage and middle signals vs Pinnacle no-vig fair prices, ranked clean-first with every safety flag explained |
+| `get_odd_lot_tenders` | `GET /api/v1/odd-lot-tenders` | $0.02 USDC | Live SEC EDGAR tender offers with verified odd-lot priority: ticker, company, offer floor/range, expiration (ET), live price, spread to the floor, verbatim SEC priority quote and filing URL. Filters: `ticker`, `listed_only`, `below_floor_only`, `include_other` |
 | `get_api_health` | `GET /health` | Free | Service status, version, facilitator, and prices |
 | `get_free_sample` | `GET /api/v1/sample` | Free | Sample token-safety verdict so an agent can inspect the response shape |
 
@@ -126,7 +128,7 @@ PAYMENT-SIGNATURE: <base64 PaymentPayload>
 
 ## Search terms this server is for
 
-token safety, rug check, honeypot check, Base token, Solana token, SEC EDGAR reverse split, Polymarket rewards, Polymarket liquidity rewards, Kalshi sports arbitrage, sports arbitrage, x402, Base USDC, MCP server, AI agent payments.
+token safety, rug check, honeypot check, Base token, Solana token, SEC EDGAR reverse split, Polymarket rewards, Polymarket liquidity rewards, Kalshi sports arbitrage, sports arbitrage, SEC tender offer, odd-lot tender offer, x402, Base USDC, MCP server, AI agent payments.
 
 ## Glama listing
 
@@ -137,3 +139,8 @@ The Glama listing is where you can browse this server's tools, check its quality
 ## License
 
 MIT
+
+## v0.2.0
+
+- Added `get_odd_lot_tenders` (paid, $0.02 USDC on Base), which calls `GET /api/v1/odd-lot-tenders` on API v0.3.0.
+- Free human-readable tracker for the same data: `/odd-lots` on the API host.

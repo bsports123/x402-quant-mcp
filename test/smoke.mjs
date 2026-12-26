@@ -11,6 +11,8 @@ const expectedTools = [
   "get_sec_reverse_splits",
   "get_polymarket_rewards",
   "get_sports_arb",
+  "get_sports_ev",
+  "get_odd_lot_tenders",
   "get_api_health",
   "get_free_sample",
 ];
@@ -60,8 +62,8 @@ try {
   const names = (listed.tools || []).map((t) => t.name).sort();
   const missing = expectedTools.filter((n) => !names.includes(n));
   check(
-    "tools/list returns all 6 tools",
-    missing.length === 0 && names.length === 6,
+    "tools/list returns all 8 tools",
+    missing.length === 0 && names.length === 8,
     names.join(", "),
   );
 
@@ -96,6 +98,32 @@ try {
     quoteOk,
     `status=${poly.http_status} price=${poly.price_usd} network=${poly.network} payTo=${poly.payTo || ""}`,
   );
+  const odd = parseToolJson(
+    await client.callTool({ name: "get_odd_lot_tenders", arguments: { listed_only: true } }),
+  );
+  const oddQuoteOk =
+    odd.payment_required === true &&
+    odd.paid === false &&
+    odd.http_status === 402 &&
+    odd.network === "eip155:8453" &&
+    odd.price_usd === "0.02" &&
+    odd.amount_atomic === "20000";
+  // The hosted API may not serve /api/v1/odd-lot-tenders until v0.3.0 is deployed; a 404 is reported, not failed.
+  check(
+    "get_odd_lot_tenders without key parses live HTTP 402 PAYMENT-REQUIRED (404 tolerated until API v0.3.0 deploy)",
+    oddQuoteOk || odd.http_status === 404,
+    `status=${odd.http_status} price=${odd.price_usd ?? ""} network=${odd.network ?? ""}`,
+  );
+
+  const oddTool = (listed.tools || []).find((t) => t.name === "get_odd_lot_tenders");
+  const props = Object.keys(oddTool?.inputSchema?.properties || {}).sort();
+  check(
+    "get_odd_lot_tenders exposes ticker, listed_only, below_floor_only, include_other",
+    JSON.stringify(props) === JSON.stringify(["below_floor_only", "include_other", "listed_only", "ticker"]),
+    props.join(", "),
+  );
+  const ver = client.getServerVersion?.();
+  check("server reports version 0.2.0", !ver || ver.version === "0.2.0", ver ? ver.version : "n/a");
 } catch (err) {
   check("smoke run completed", false, err instanceof Error ? err.message : String(err));
 } finally {

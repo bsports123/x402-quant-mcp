@@ -1,7 +1,7 @@
 {
   "name": "x402-quant-mcp",
-  "version": "0.1.0",
-  "description": "Anonymous MCP server for Quant x402 Intelligence: token safety, SEC reverse splits, Polymarket rewards, and Kalshi vs Polymarket sports prices, paid per call in Base USDC over x402 v2.",
+  "version": "0.2.0",
+  "description": "Anonymous MCP server for Quant x402 Intelligence: token safety, SEC reverse splits, Polymarket rewards, Kalshi vs Polymarket sports prices, 12-book sports +EV signals, and SEC odd-lot tender offers, paid per call in Base USDC over x402 v2.",
   "type": "module",
   "bin": {
     "x402-quant-mcp": "bin/cli.js"
@@ -22,7 +22,9 @@
     "sports-arbitrage",
     "sec-edgar",
     "reverse-split",
-    "ai-agent"
+    "ai-agent",
+    "tender-offer",
+    "odd-lot"
   ],
   "engines": {
     "node": ">=18"

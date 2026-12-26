@@ -24,7 +24,7 @@ async function run(fn) {
 export function createServer() {
   const server = new McpServer({
     name: "x402-quant-mcp",
-    version: "0.1.0",
+    version: "0.2.0",
     title: "Quant x402 Intelligence",
   });
 
@@ -80,6 +80,60 @@ export function createServer() {
       annotations: { readOnlyHint: true, openWorldHint: true },
     },
     async () => run(() => callPaid("/api/v1/sports-arb")),
+  );
+
+  server.registerTool(
+    "get_sports_ev",
+    {
+      title: "12-book sports +EV signals",
+      description:
+        "12-book, multi-sport odds scan with Pinnacle no-vig fair prices as the benchmark: +EV bets, cross-book arbitrage and middles on moneylines, spreads, totals and player props, ranked clean-first (no safety flags) then by edge, with every flag explained. Optional filters: kind, sport, league, book, clean_only, desk_gates_only, min_edge, limit. Research signals, paper-tested only. Paid: $0.02 USDC on Base via x402 v2. Set X402_PRIVATE_KEY to pay automatically.",
+      inputSchema: {
+        kind: z.enum(["all", "ev", "arb", "middle"]).optional().describe("Signal type. Default all."),
+        sport: z.string().optional().describe("Sport, e.g. soccer, football, basketball, hockey."),
+        league: z.string().optional().describe("League, e.g. NFL, NBA."),
+        book: z.string().optional().describe("Only signals with a leg on this book, e.g. fanduel, kalshi."),
+        clean_only: z.boolean().optional().describe("Only signals with no safety flags."),
+        desk_gates_only: z.boolean().optional().describe("Only signals passing the paper desk's snapshot gates."),
+        min_edge: z.number().optional().describe("Minimum edge, e.g. 0.02 for 2%."),
+        limit: z.number().int().min(1).max(500).optional().describe("Max signals per list."),
+      },
+      annotations: { readOnlyHint: true, openWorldHint: true },
+    },
+    async (args) => {
+      const params = new URLSearchParams();
+      for (const k of ["kind", "sport", "league", "book", "clean_only", "desk_gates_only", "min_edge", "limit"]) {
+        const v = args?.[k];
+        if (v !== undefined && v !== null && v !== "") params.set(k, String(v));
+      }
+      const qs = params.toString();
+      return run(() => callPaid(`/api/v1/sports-ev${qs ? `?${qs}` : ""}`));
+    },
+  );
+
+  server.registerTool(
+    "get_odd_lot_tenders",
+    {
+      title: "SEC odd-lot tender offers",
+      description:
+        "Live SEC EDGAR tender offers (SC TO-I / SC TO-T) whose filing text explicitly gives odd-lot holders (fewer than 100 shares) who tender all their shares priority over other holders: ticker, company, offer floor/range, expiration in ET with countdown, live price, spread to the floor, the verbatim SEC priority quote and the exact EDGAR filing URL. Optional filters: ticker, listed_only, below_floor_only, include_other. Research only, not financial advice. Paid: $0.02 USDC on Base via x402 v2. Set X402_PRIVATE_KEY to pay automatically.",
+      inputSchema: {
+        ticker: z.string().optional().describe("Filter by ticker, e.g. SEER."),
+        listed_only: z.boolean().optional().describe("Only offers with an exchange-listed ticker."),
+        below_floor_only: z.boolean().optional().describe("Only offers whose live price is below the tender floor."),
+        include_other: z.boolean().optional().describe("Also return other offers with odd-lot language (needs review, no priority, expired)."),
+      },
+      annotations: { readOnlyHint: true, openWorldHint: true },
+    },
+    async (args) => {
+      const params = new URLSearchParams();
+      for (const k of ["ticker", "listed_only", "below_floor_only", "include_other"]) {
+        const v = args?.[k];
+        if (v !== undefined && v !== null && v !== "") params.set(k, String(v));
+      }
+      const qs = params.toString();
+      return run(() => callPaid(`/api/v1/odd-lot-tenders${qs ? `?${qs}` : ""}`));
+    },
   );
 
   server.registerTool(
