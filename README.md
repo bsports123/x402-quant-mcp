@@ -1,5 +1,7 @@
 # x402-quant-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bsports123-x402-quant-mcp-cca78dbd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bsports123-x402-quant-mcp-cca78dbd)
+
 **Quant x402 Intelligence** — a stdio [Model Context Protocol](https://modelcontextprotocol.io) server that lets AI agents call six pay-per-call intelligence feeds and two free endpoints on [https://token-safety.apps.grok.bot](https://token-safety.apps.grok.bot).
 
 Paid calls use **x402 v2** and settle in **USDC on Base** (`eip155:8453`). The built-in client signs an EIP-3009 `TransferWithAuthorization` when `X402_PRIVATE_KEY` is set. No ETH is required for gas: the facilitator submits the transfer.
