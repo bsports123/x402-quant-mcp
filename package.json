@@ -1,0 +1,55 @@
+{
+  "name": "x402-quant-mcp",
+  "version": "0.1.0",
+  "description": "Anonymous MCP server for Quant x402 Intelligence: token safety, SEC reverse splits, Polymarket rewards, and Kalshi vs Polymarket sports prices, paid per call in Base USDC over x402 v2.",
+  "type": "module",
+  "bin": {
+    "x402-quant-mcp": "./bin/cli.js"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "x402",
+    "coinbase",
+    "base",
+    "usdc",
+    "token-safety",
+    "rug-check",
+    "solana",
+    "polymarket",
+    "kalshi",
+    "sports-arbitrage",
+    "sec-edgar",
+    "reverse-split",
+    "ai-agent"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE",
+    "server.json",
+    "glama.json"
+  ],
+  "scripts": {
+    "start": "node bin/cli.js",
+    "test": "node test/smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "viem": "^2.58.15",
+    "zod": "^4.6.7"
+  },
+  "homepage": "https://github.com/bsports123/x402-quant-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bsports123/x402-quant-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bsports123/x402-quant-mcp/issues"
+  }
+}

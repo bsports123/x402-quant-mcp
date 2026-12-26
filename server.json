@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bsports123/x402-quant-mcp",
+  "title": "Quant x402 Intelligence",
+  "description": "MCP tools for token safety, SEC reverse splits, Polymarket rewards, and sports prices via x402.",
+  "version": "0.1.0",
+  "websiteUrl": "https://token-safety.apps.grok.bot",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "x402-quant-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "X402_PRIVATE_KEY",
+          "description": "Optional hex private key of a Base USDC wallet. Required only to pay for paid tools. No ETH needed for gas.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "X402_MAX_PAYMENT_ATOMIC",
+          "description": "Optional cap on atomic USDC the client will sign. Default 1000000 ($1.00).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/bsports123/x402-quant-mcp",
+    "source": "github"
+  }
+}
