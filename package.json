@@ -51,5 +51,6 @@
   },
   "bugs": {
     "url": "https://github.com/bsports123/x402-quant-mcp/issues"
-  }
+  },
+  "mcpName": "io.github.bsports123/x402-quant-mcp"
 }
