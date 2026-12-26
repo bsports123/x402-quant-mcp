@@ -4,7 +4,7 @@
   "description": "Anonymous MCP server for Quant x402 Intelligence: token safety, SEC reverse splits, Polymarket rewards, and Kalshi vs Polymarket sports prices, paid per call in Base USDC over x402 v2.",
   "type": "module",
   "bin": {
-    "x402-quant-mcp": "./bin/cli.js"
+    "x402-quant-mcp": "bin/cli.js"
   },
   "license": "MIT",
   "keywords": [
