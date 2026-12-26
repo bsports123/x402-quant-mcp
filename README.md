@@ -128,6 +128,12 @@ PAYMENT-SIGNATURE: <base64 PaymentPayload>
 
 token safety, rug check, honeypot check, Base token, Solana token, SEC EDGAR reverse split, Polymarket rewards, Polymarket liquidity rewards, Kalshi sports arbitrage, sports arbitrage, x402, Base USDC, MCP server, AI agent payments.
 
+## Glama listing
+
+[![bsports123/x402-quant-mcp MCP server](https://glama.ai/mcp/servers/bsports123/x402-quant-mcp/badges/score.svg)](https://glama.ai/mcp/servers/bsports123/x402-quant-mcp)
+
+The Glama listing is where you can browse this server's tools, check its quality score, and try it online with the MCP Inspector before installing it.
+
 ## License
 
 MIT
